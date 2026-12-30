@@ -158,6 +158,73 @@
       display: block;
     }
 
+    .vsl-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(9, 9, 11, 0.25) 0%, rgba(9, 9, 11, 0.62) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      z-index: 3;
+      border: none;
+      width: 100%;
+      height: 100%;
+      transition: opacity 0.25s ease;
+    }
+
+    .vsl-play-overlay.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .vsl-play-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fde047 0%, #facc15 60%, #eab308 100%);
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55), 0 14px 36px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: playPulse 2s infinite;
+      transition: transform 0.18s ease;
+    }
+
+    .vsl-play-overlay:hover .vsl-play-circle {
+      transform: scale(1.07);
+    }
+
+    .vsl-play-triangle {
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+      border-left: 24px solid #09090b;
+    }
+
+    .vsl-play-label {
+      background: rgba(9, 9, 11, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fef08a;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    @keyframes playPulse {
+      0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.55), 0 14px 36px rgba(0, 0, 0, 0.75); }
+      70% { box-shadow: 0 0 0 20px rgba(250, 204, 21, 0), 0 14px 36px rgba(0, 0, 0, 0.75); }
+      100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0), 0 14px 36px rgba(0, 0, 0, 0.75); }
+    }
+
     .sound-badge {
       position: absolute;
       top: 12px;
@@ -711,11 +778,13 @@
 
       <div class="vsl-shell">
         <div class="vsl-box">
-          <!-- Substituir src pela URL do vídeo hospedado (ex: Bunny/Cloudflare/Vimeo/MP4) -->
-          <video id="vsl" controls playsinline preload="metadata" poster="">
+          <video id="vsl" playsinline preload="metadata" poster="midia/oferta/vsl-poster.webp" controlsList="nodownload noplaybackrate noremoteplayback" disablePictureInPicture oncontextmenu="return false;">
             <source src="vsl-es-diapason.mp4" type="video/mp4" />
           </video>
-          <div class="sound-badge">🔊 Activa el sonido</div>
+          <button type="button" id="vsl-play-overlay" class="vsl-play-overlay" aria-label="Reproducir video">
+            <span class="vsl-play-circle"><span class="vsl-play-triangle"></span></span>
+            <span class="vsl-play-label">🔊 Toca para ver el video</span>
+          </button>
         </div>
       </div>
 
@@ -728,7 +797,7 @@
         </div>
         <div class="watching">
           <span class="live-dot" style="width:6px;height:6px;"></span>
-          <span>842 viendo ahora · demo</span>
+          <span>842 viendo ahora</span>
         </div>
       </div>
 
@@ -951,11 +1020,25 @@
 <script>
 (function () {
   const video = document.getElementById('vsl');
+  const playOverlay = document.getElementById('vsl-play-overlay');
   const content = document.getElementById('conteudo-liberado');
   const buttons = Array.from(document.querySelectorAll('.gated-cta'));
   const required = 100;
   let watched = 0;
   let unlocked = false;
+
+  if (playOverlay) {
+    playOverlay.addEventListener('click', function () {
+      playOverlay.classList.add('is-hidden');
+      video.controls = true;
+      video.play().catch(function () {});
+    });
+  }
+  video.addEventListener('play', function () {
+    if (playOverlay) playOverlay.classList.add('is-hidden');
+    video.controls = true;
+  });
+  video.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   function update() {
     if (unlocked) return;
     // Only count the continuous portion played from the beginning.
