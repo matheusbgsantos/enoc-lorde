@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Código Censurado del Vaticano | El Diapasón</title>
+  <meta name="description" content="Roma arrancó el Libro de Enoc de tu Biblia hace 1.600 años. Accede a los manuscritos decodificados y al Protocolo de los 5 Minutos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-elev: #111115;
+      --bg-card: #14141a;
+      --border: rgba(212, 175, 55, 0.16);
+      --border-strong: rgba(212, 175, 55, 0.45);
+      --gold: #d4af37;
+      --gold-light: #f3d57a;
+      --yellow: #facc15;
+      --yellow-hover: #fde047;
+      --text: #f3f3f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --danger: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 40% at 50% -5%, rgba(212, 175, 55, 0.13), transparent 60%),
+        radial-gradient(ellipse 60% 30% at 50% 45%, rgba(153, 27, 27, 0.08), transparent 70%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Top Urgency Bar */
+    .top-bar {
+      background: linear-gradient(90deg, #5c0f0f 0%, #8b1616 50%, #5c0f0f 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #fff5f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff4d4d;
+      box-shadow: 0 0 8px #ff4d4d;
+      animation: pulseDot 1.6s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    /* Centered Mobile-First Container */
+    .wrap {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 26px 0 32px;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(25px, 6.2vw, 35px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    h1 .hl {
+      background: linear-gradient(180deg, #fae29c 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subhead {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 440px;
+      margin: 0 auto 20px;
+    }
+
+    /* VSL Player Frame (YouTube Dark Cinema) */
+    .vsl-shell {
+      position: relative;
+      border-radius: 14px;
+      padding: 3px;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.45), rgba(255, 255, 255, 0.06));
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(212, 175, 55, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .vsl-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 11px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #1e1912 0%, #09090b 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vsl-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sound-badge {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #fef08a;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    /* YouTube-style meta row under video */
+    .yt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .yt-channel {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .yt-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #2a2315, #0a0a0c);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .yt-name {
+      color: #fff;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .verified {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #3897f0;
+      color: #fff;
+      font-size: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .watching {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      color: #d4d4d8;
+    }
+
+    /* Premium Yellow CTA Button */
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #eab308 100%);
+      color: #09090b;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: skewX(-20deg);
+      animation: sheen 4.2s infinite;
+    }
+
+    @keyframes sheen {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(250, 204, 21, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      filter: brightness(1.03);
+    }
+
+    .cta-micro {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.28), transparent);
+      margin: 14px 0;
+    }
+
+    /* Editorial Copy Section */
+    .section {
+      padding: 36px 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(24px, 5.5vw, 31px);
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+
+    .story p {
+      font-size: 15.5px;
+      color: #d4d4d8;
+      margin-bottom: 16px;
+      line-height: 1.68;
+    }
+
+    .story strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .quote-call {
+      border-left: 3px solid var(--gold);
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.09), transparent);
+      padding: 16px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 22px 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: #fafaf9;
+    }
+
+    /* 3D Book/Dossier Stack Cards */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 24px 0 28px;
+    }
+
+    .stack-card {
+      background: linear-gradient(180deg, #16161d 0%, #101015 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .book-3d {
+      width: 78px;
+      height: 106px;
+      border-radius: 4px 8px 8px 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 6px;
+      box-shadow: -5px 8px 18px rgba(0, 0, 0, 0.75), inset 4px 0 6px rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      overflow: hidden;
+    }
+
+    .book-3d::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 8px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.65), rgba(255,255,255,0.08));
+    }
+
+    .b-proto { background: linear-gradient(145deg, #2b210d 0%, #0e0c09 100%); }
+    .b-enoc  { background: linear-gradient(145deg, #2c1010 0%, #0d090a 100%); }
+    .b-vat   { background: linear-gradient(145deg, #1b1926 0%, #0a0a0f 100%); }
+    .b-vers  { background: linear-gradient(145deg, #11231b 0%, #090e0c 100%); }
+
+    .book-label {
+      font-family: 'Cinzel', serif;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    .book-num {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin: 4px 0 2px;
+    }
+
+    .card-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Native YouTube Dark Comments */
+    .yt-comments-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .yt-comments-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .yt-sort {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .comment-item {
+      display: grid;
+      grid-template-columns: 38px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .comment-item:last-child { border-bottom: none; }
+
+    .c-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .av-1 { background: linear-gradient(135deg, #b45309, #78350f); }
+    .av-2 { background: linear-gradient(135deg, #6d28d9, #4c1d95); }
+    .av-3 { background: linear-gradient(135deg, #0f766e, #134e4a); }
+    .av-4 { background: linear-gradient(135deg, #991b1b, #450a0a); }
+
+    .c-meta {
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .c-handle { color: #f4f4f5; font-weight: 600; }
+    .c-time { color: var(--dim); font-size: 11.5px; }
+
+    .c-text {
+      font-size: 14px;
+      color: #e4e4e7;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .c-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Offer Box */
+    .offer-box {
+      background:
+        radial-gradient(ellipse 90% 50% at 50% 0%, rgba(212, 175, 55, 0.16), transparent 65%),
+        #121218;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .offer-pill {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .offer-list {
+      list-style: none;
+      text-align: left;
+      max-width: 420px;
+      margin: 0 auto 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .offer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: #f4f4f5;
+    }
+
+    .check {
+      color: var(--yellow);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .price-old {
+      font-size: 15px;
+      color: var(--dim);
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .price-now {
+      font-family: 'Inter', sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .price-now span {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold-light);
+      vertical-align: top;
+      margin-right: 4px;
+    }
+
+    .price-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    /* Guarantee Card */
+    .guarantee {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 14px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .shield {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .guarantee h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .guarantee p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 15px 0;
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .faq-item[open] summary::after { content: "×"; }
+
+    .faq-item p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 44px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    @media (max-width: 420px) {
+      .stack-card { grid-template-columns: 68px 1fr; gap: 13px; padding: 15px; }
+      .book-3d { width: 68px; height: 94px; }
+      .cta-btn { font-size: 14.5px; padding: 16px 16px; }
+    }
+  
+    .yt-avatar { object-fit: cover; flex-shrink: 0; }
+    .stack-card { grid-template-columns: 112px minmax(0,1fr); }
+    .offer-art { width: 112px; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 8px; border: 1px solid rgba(212,175,55,.45); display: block; flex-shrink: 0; }
+    @media (max-width: 420px) { .stack-card { grid-template-columns: 90px minmax(0,1fr); } .offer-art { width: 90px; } }
+
+    [hidden] { display: none !important; }
+    button.gated-cta { border: 0; font-family: inherit; cursor: pointer; }
+    button.gated-cta:disabled { background: #55565b; color: #d0d0d3; box-shadow: none; cursor: not-allowed; filter: none; transform: none; }
+    button.gated-cta:disabled::after { display: none; }
+</style>
+</head>
+<body>
+
+  <!-- Top Urgency Bar -->
+  <div class="top-bar">
+    <span class="live-dot"></span>
+    <span>Atención: este archivo puede salir del aire en cualquier momento</span>
+  </div>
+
+  <main class="wrap">
+
+    <!-- HERO / VSL -->
+    <section class="hero">
+      <div class="kicker">Archivo Desclasificado · Acceso en Español</div>
+      <h1>Roma arrancó este libro de tu Biblia hace <span class="hl">1.600 años</span>. Lo que encontramos adentro puede <span class="hl">destrabar tu vida en 7 días</span>.</h1>
+      <p class="subhead">Mira este video antes de que bajen la página.</p>
+
+      <div class="vsl-shell">
+        <div class="vsl-box">
+          <!-- Substituir src pela URL do vídeo hospedado (ex: Bunny/Cloudflare/Vimeo/MP4) -->
+          <video id="vsl" controls playsinline preload="metadata" poster="">
+            <source src="vsl-es-diapason.mp4" type="video/mp4" />
+          </video>
+          <div class="sound-badge">🔊 Activa el sonido</div>
+        </div>
+      </div>
+
+      <div class="yt-meta">
+        <div class="yt-channel">
+          <img class="yt-avatar" src="midia/oferta/diapason-avatar.webp" alt="El Diapasón" />
+          <div>
+            <div class="yt-name">@el_diapason</div>
+          </div>
+        </div>
+        <div class="watching">
+          <span class="live-dot" style="width:6px;height:6px;"></span>
+          <span>842 viendo ahora · demo</span>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn gated-cta" data-checkout="https://pay.hotmart.com/K107940576K?utm_content=enoc_es" disabled>
+        <span>Quiero acceder al código ahora</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <div id="conteudo-liberado" hidden>
+    <div class="divider"></div>
+
+    <!-- EDITORIAL STORY -->
+    <section class="section story">
+      <div class="eyebrow">La verdad que callan</div>
+      <h2>Nadie tiene el valor de decir esto en voz alta</h2>
+
+      <p>Hay un cansancio que no se cura durmiendo.</p>
+      <p>Es el cansancio de <strong>trabajar duro, ser una persona honesta y orar en silencio pidiendo dirección</strong>... y aun así sentir que cada vez que por fin vas a respirar, algo se rompe, aparece una cuenta y vuelves al punto cero.</p>
+
+      <div class="quote-call">
+        "Y allá en el fondo, a las dos de la mañana, te preguntas en silencio: ¿qué estoy haciendo mal?"
+      </div>
+
+      <p>Escúchame bien: <strong>no hay nada malo en ti. Y Dios no se olvidó de tu casa.</strong></p>
+      <p>Hace 1.600 años, Roma arrancó el Libro de Enoc de tu Biblia porque contenía leyes prácticas para romper el bloqueo mental, espiritual y financiero que mantiene a la gente buena atrapada en la escasez.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- DISCOVERY + 3D STACK -->
+    <section class="section story">
+      <div class="eyebrow">El hallazgo</div>
+      <h2>Lo que descubrimos al decodificar los dos libros originales</h2>
+
+      <p>Al traducir y decodificar capítulo por capítulo, encontramos un patrón exacto escondido entre líneas. Leyes simples que solo requieren <strong>5 minutos en un horario específico del día</strong> para despejar tu mente, sacar el peso de tus hombros y destrabar tu vida en menos de 7 días.</p>
+      <p>Al principio nosotros mismos fuimos escépticos. Pero lo pusimos en práctica, lo probamos con cientos de lectores y los resultados nos obligaron a reunirlo todo en un solo lugar.</p>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <img class="offer-art" src="midia/oferta/protocolo.webp" alt="Diapasón dorado y reloj de arena" loading="lazy" width="640" height="360" />
+          <div>
+            <div class="card-tag">Exclusivo · Aplicación inmediata</div>
+            <div class="card-title">El Protocolo de los 5 Minutos (7 Días)</div>
+            <div class="card-desc">El horario exacto del día y el paso a paso simple para romper el ciclo de escasez, proteger tu hogar y destrabar tu mente desde hoy mismo.</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <img class="offer-art" src="midia/oferta/manuscritos-enoc.webp" alt="Manuscrito antiguo de Enoc" loading="lazy" width="640" height="360" />
+          <div>
+            <div class="card-tag">Manuscritos originales</div>
+            <div class="card-title">Enoc 1 y Enoc 2 Decodificados</div>
+            <div class="card-desc">Los dos libros completos que arrancaron de tu Biblia, traducidos al español claro con notas directas para entender cada capítulo censurado.</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <img class="offer-art" src="midia/oferta/archivo-roma.webp" alt="Archivo de Roma con un dossier sellado" loading="lazy" width="640" height="360" />
+          <div>
+            <div class="card-tag">Bono 1 · Incluido hoy</div>
+            <div class="card-title">Dossier Secreto del Vaticano</div>
+            <div class="card-desc">El salón de la serpiente, el obelisco del dios sol, el telescopio LUCIFER y los archivos ocultos explicados con pruebas reales.</div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <img class="offer-art" src="midia/oferta/versiculos.webp" alt="Biblia antigua abierta" loading="lazy" width="640" height="360" />
+          <div>
+            <div class="card-tag">Bono 2 · Incluido hoy</div>
+            <div class="card-title">Guía de los Versículos Que Nunca Predican</div>
+            <div class="card-desc">Los pasajes que siguen dentro de tu propia Biblia sobre autoridad espiritual, claridad y ruptura del bloqueo.</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="cta-btn gated-cta" data-checkout="https://pay.hotmart.com/K107940576K?utm_content=enoc_es" disabled>
+        <span>Sí, quiero desbloquear el código y el protocolo</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- NATIVE YOUTUBE DARK COMMENTS -->
+    <section class="section">
+      <div class="yt-comments-head">
+        <h3>348 comentarios</h3>
+        <span class="yt-sort">☰ Ordenar por destacados</span>
+      </div>
+
+      <div class="comment-item">
+        <div class="c-avatar av-1">RG</div>
+        <div>
+          <div class="c-meta">
+            <span class="c-handle">@robertogomez_mx</span>
+            <span class="c-time">hace 2 horas</span>
+          </div>
+          <p class="c-text">Llevaba años sintiendo culpa porque oraba y trabajaba 10 horas al día pero mi casa siempre estaba en aprietos. El primer día que hice los 5 minutos en el horario que enseñan sentí un alivio en el pecho que no tenía hace años.</p>
+          <div class="c-actions">
+            <span>👍 142</span>
+            <span>👎</span>
+            <span>Responder</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="c-avatar av-2">CM</div>
+        <div>
+          <div class="c-meta">
+            <span class="c-handle">@claudiamorales_co</span>
+            <span class="c-time">hace 5 horas</span>
+          </div>
+          <p class="c-text">Al principio también dudé porque parecía demasiado simple. Pero en la cuarta noche ya vi puertas abrirse en mi trabajo y una paz increíble en mi casa. Vale diez veces más de lo que cobran.</p>
+          <div class="c-actions">
+            <span>👍 98</span>
+            <span>👎</span>
+            <span>Responder</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="c-avatar av-3">MR</div>
+        <div>
+          <div class="c-meta">
+            <span class="c-handle">@marisolramirez_us</span>
+            <span class="c-time">hace 9 horas</span>
+          </div>
+          <p class="c-text">Se lo pasé a mi esposo cuando llegó agotado del trabajo. Se quedó leyendo hasta las dos de la mañana y hoy lo aplicamos juntos todos los días. Gracias por no dejar que esto siga escondido.</p>
+          <div class="c-actions">
+            <span>👍 215</span>
+            <span>👎</span>
+            <span>Responder</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comment-item">
+        <div class="c-avatar av-4">DH</div>
+        <div>
+          <div class="c-meta">
+            <span class="c-handle">@diegoherrera_cl</span>
+            <span class="c-time">hace 1 día</span>
+          </div>
+          <p class="c-text">El dossier del Vaticano y los capítulos decodificados de Enoc te abren los ojos de golpe. Por fin todo lo que nunca me cerraba encajó en una sola noche.</p>
+          <div class="c-actions">
+            <span>👍 64</span>
+            <span>👎</span>
+            <span>Responder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- OFFER BOX -->
+    <section class="section" id="oferta">
+      <div class="offer-box">
+        <div class="offer-pill">Acceso inmediato · Oferta por tiempo limitado</div>
+        <h2 style="margin-bottom:18px;">Llévate todo hoy en un solo acceso</h2>
+
+        <ul class="offer-list">
+          <li><span class="check">✓</span><span><strong>El Protocolo de los 5 Minutos (7 Días)</strong></span></li>
+          <li><span class="check">✓</span><span><strong>Libros de Enoc 1 y 2 Decodificados al Español Claro</strong></span></li>
+          <li><span class="check">✓</span><span><strong>Bono 1:</strong> Dossier Secreto del Vaticano</span></li>
+          <li><span class="check">✓</span><span><strong>Bono 2:</strong> Guía de Versículos Que Nunca Predican</span></li>
+          <li><span class="check">✓</span><span>Acceso vitalicio directo en tu celular</span></li>
+        </ul>
+
+        <div class="price-old">De US$ 47,00</div>
+        <div class="price-now"><span>US$</span>14,90</div>
+        <div class="price-note">Pago único. Se convierte automáticamente a tu moneda local.</div>
+
+        <button type="button" class="cta-btn gated-cta" data-checkout="https://pay.hotmart.com/K107940576K?utm_content=enoc_es" disabled>
+          <span>Asegurar mi acceso antes de que salga del aire</span>
+          <span>→</span>
+        </button>
+
+        <div class="guarantee">
+          <div class="shield">🛡️</div>
+          <div>
+            <h4>Garantía Blindada de 7 Días</h4>
+            <p>Accede hoy, lee los capítulos decodificados y aplica el protocolo de 5 minutos. Si no sientes el cambio desde los primeros días, pides el reembolso con un clic y recuperas el 100% de tu dinero.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="eyebrow">Dudas frecuentes</div>
+      <h2>Preguntas frecuentes</h2>
+
+      <details class="faq-item">
+        <summary>¿Cómo recibo el acceso?</summary>
+        <p>Inmediatamente después de confirmar el pago, recibes un correo electrónico con tu acceso directo para leer y descargar todo en tu celular, tablet o computadora.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>¿Esto va en contra de mi fe en Dios?</summary>
+        <p>De ninguna manera. Todo está basado en textos históricos citados en la propia Biblia, como Judas 1:14, enfocados en fortalecer tu fe, tu claridad y la protección de tu hogar.</p>
+      </details>
+
+      <details class="faq-item">
+        <summary>¿Es un pago único o mensualidad?</summary>
+        <p>Es un único pago con acceso para siempre. No hay cobros recurrentes ni sorpresas.</p>
+      </details>
+    </section>
+
+    <footer>
+      © 2026 El Diapasón · Todos los derechos reservados
+    </footer>
+
+    </div>
+  </main>
+
+<script>
+(function () {
+  const video = document.getElementById('vsl');
+  const content = document.getElementById('conteudo-liberado');
+  const buttons = Array.from(document.querySelectorAll('.gated-cta'));
+  const required = 100;
+  let watched = 0;
+  let unlocked = false;
+  function update() {
+    if (unlocked) return;
+    // Only count the continuous portion played from the beginning.
+    let end = 0;
+    for (let i = 0; i < video.played.length; i++) {
+      if (video.played.start(i) > end + 0.25) break;
+      end = Math.max(end, video.played.end(i));
+    }
+    watched = Math.max(watched, end);
+    if (watched >= required) {
+      unlocked = true;
+      content.hidden = false;
+      buttons.forEach(button => { button.disabled = false; });
+      video.removeEventListener('seeking', guardSeek);
+      video.removeEventListener('ratechange', guardRate);
+    }
+  }
+  function guardSeek() {
+    if (!unlocked && video.currentTime > watched + 0.3) video.currentTime = watched;
+  }
+  function guardRate() {
+    if (!unlocked && video.playbackRate !== 1) video.playbackRate = 1;
+  }
+  video.addEventListener('timeupdate', update);
+  video.addEventListener('ended', update);
+  video.addEventListener('seeking', guardSeek);
+  video.addEventListener('ratechange', guardRate);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !unlocked) video.pause();
+  });
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      if (unlocked && button.dataset.checkout) window.location.assign(button.dataset.checkout);
+    });
+  });
+})();
+</script>
+</body>
+</html>
